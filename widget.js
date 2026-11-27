@@ -13,10 +13,11 @@ const monday = s => addDays(s, -weekday(s));
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 
 function weekKey(S, s) {
-  const n = Math.round((parse(monday(s)) - parse(S.settings.anchor)) / (7 * 864e5));
+  const n = Math.round((parse(monday(s)) - parse(S.settings?.anchor || '2026-10-26')) / (7 * 864e5));
   return ((n % 2) + 2) % 2 ? 'b' : 'a';
 }
 function resolve(S, date) {
+  if (globalThis.PriborSchedule) return globalThis.PriborSchedule.resolveLegacy(S, date);
   const own = S.days[date]?.items;
   const list = Array.isArray(own) ? own : S.plan[weekKey(S, date)].items.filter(i => i.day === weekday(date));
   return [...list].sort((a, b) => toMin(a.start) - toMin(b.start));
@@ -25,7 +26,7 @@ function week(S, date) {
   let total = 0, done = 0;
   for (let i = 0; i < 7; i++) {
     const d = addDays(monday(date), i);
-    if (d < (S.settings.since || '')) continue;
+    if (d < (S.settings?.since || '')) continue;
     for (const it of resolve(S, d)) {
       if (!COUNT.includes(it.kind)) continue;
       total++;

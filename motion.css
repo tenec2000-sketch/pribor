@@ -1,0 +1,20 @@
+/* Motion communicates a change of view without delaying the next input. */
+@media (prefers-reduced-motion: no-preference) {
+  #pribor-redesign .pr-rail {
+    width: 100%;
+    overflow-x: clip;
+    transition: width 150ms cubic-bezier(.2,.75,.2,1), box-shadow 120ms ease-out;
+  }
+  #pribor-redesign [data-view]:not([hidden]) { animation: pr-view-in 135ms ease-out both; }
+  #pribor-redesign .pr-editor[open] { animation: pr-dialog-in 155ms ease-out both; }
+  #pribor-redesign .pr-editor[open]::backdrop { animation: pr-fade-in 120ms ease-out both; }
+  #pribor-redesign .pr-toast:not([hidden]) { animation: pr-fade-in 105ms ease-out both; }
+  #pribor-redesign .pr-navtext { animation: pr-fade-in 130ms ease-out both; }
+  #pribor-redesign :is(.pr-button,.pr-icon,.pr-task,.pr-rail button,.pr-days button,.pr-choices label) {
+    transition: background-color 105ms ease-out, border-color 105ms ease-out, transform 90ms ease-out;
+  }
+  #pribor-redesign :is(.pr-button,.pr-icon,.pr-days button):active:not(:disabled) { transform: translateY(1px); }
+}
+@keyframes pr-view-in { from { opacity:.75; transform:translateY(3px); } }
+@keyframes pr-dialog-in { from { opacity:0; transform:translateY(5px) scale(.99); } }
+@keyframes pr-fade-in { from { opacity:0; } }
